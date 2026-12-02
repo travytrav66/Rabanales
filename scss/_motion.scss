@@ -1,0 +1,26 @@
+@use 'tokens' as *;
+
+// Scroll reveals — JS adds .is-in via IntersectionObserver
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .9s $ease-out, transform .9s $ease-out;
+  transition-delay: var(--delay, 0s);
+
+  &.is-in { opacity: 1; transform: none; }
+}
+
+// Reduced motion is a first-class experience: everything visible, nothing moves
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .marquee__track { animation: none !important; flex-wrap: wrap; width: auto; }
+  .hero__img img { transform: none !important; }
+}

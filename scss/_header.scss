@@ -1,0 +1,237 @@
+@use 'tokens' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba($bone, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .4s, transform .6s $ease-out;
+
+  &.is-scrolled { border-bottom-color: rgba($ink, 0.08); }
+  &.is-hidden { transform: translateY(-100%); }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 10px;
+
+  &__logo {
+    flex-shrink: 0;
+    img { width: 92px; }
+    @include mq($bp-lg) { img { width: 108px; } }
+  }
+
+  &__links {
+    display: none;
+
+    @include mq($bp-lg) {
+      display: flex;
+      gap: 36px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    a {
+      position: relative;
+      text-decoration: none;
+      padding-block: 6px;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0; right: 0; bottom: 0;
+        height: 1.5px;
+        background: $red;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform .5s $ease-out;
+      }
+
+      @include hover {
+        &::after { transform: scaleX(1); transform-origin: left; }
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__phone {
+    display: none;
+    @include mq($bp-xl) {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-right: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .3s;
+      @include hover { color: $red; }
+    }
+  }
+
+  &__toggle {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba($ink, 0.18);
+    background: transparent;
+    cursor: pointer;
+
+    span {
+      position: absolute;
+      left: 14px; right: 14px;
+      height: 1.6px;
+      background: currentColor;
+      transition: transform .5s $ease-out, top .5s $ease-out;
+      &:first-child { top: 18px; }
+      &:last-child  { top: 26px; }
+    }
+
+    &[aria-expanded='true'] span {
+      &:first-child { top: 22px; transform: rotate(45deg); }
+      &:last-child  { top: 22px; transform: rotate(-45deg); }
+    }
+
+    @include mq($bp-lg) { display: none; }
+  }
+}
+
+// Header rides above the full-screen menu while it is open,
+// so the logo and close button stay visible over the navy panel.
+.header {
+  &.is-open {
+    z-index: 70;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom-color: transparent;
+  }
+
+  // The menu shows its own logo, so the header one steps aside while open.
+  &.is-open .nav__logo { opacity: 0; pointer-events: none; }
+  &.is-open .nav__actions .btn { opacity: 0; pointer-events: none; }
+  &.is-open .nav__toggle { border-color: rgba($bone, 0.28); color: $bone; }
+}
+
+body.menu-open { overflow: hidden; }
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px $gutter 48px;
+  overflow: hidden;
+  background: $ink;
+  color: $bone;
+
+  // Circular reveal that grows from the close button's position
+  clip-path: circle(0px at calc(100% - #{$gutter} - 23px) 33px);
+  visibility: hidden;
+  transition: clip-path .9s $ease-in-out, visibility 0s linear .9s;
+
+  &.is-open {
+    clip-path: circle(150% at calc(100% - #{$gutter} - 23px) 33px);
+    visibility: visible;
+    transition: clip-path .9s $ease-in-out, visibility 0s;
+  }
+
+  @include mq($bp-lg) { display: none !important; }
+
+  &__saw {
+    position: absolute;
+    right: -28vmin;
+    bottom: -28vmin;
+    width: 90vmin;
+    height: 90vmin;
+    opacity: .09;
+    pointer-events: none;
+    animation: spin 60s linear infinite;
+  }
+
+  &__links,
+  &__foot { position: relative; z-index: 1; }
+
+  &__logo {
+    position: absolute;
+    top: 10px;
+    left: $gutter;
+    z-index: 2;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity .4s, transform .4s $ease-in-out;
+
+    img { width: 92px; height: auto; }
+  }
+
+  &.is-open &__logo {
+    opacity: 1;
+    transform: none;
+    transition: opacity .7s $ease-out, transform .8s $ease-out;
+    transition-delay: 250ms;
+  }
+
+  // Items rise in as the panel opens; they drop back immediately on close.
+  &__links a,
+  &__call,
+  &__cta {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .4s, transform .4s $ease-in-out;
+    transition-delay: 0ms;
+  }
+
+  &.is-open &__links a,
+  &.is-open &__call,
+  &.is-open &__cta {
+    opacity: 1;
+    transform: none;
+    transition: opacity .7s $ease-out, transform .8s $ease-out;
+    transition-delay: calc(var(--i, 0) * 70ms + 300ms);
+  }
+
+  &__links a {
+    display: block;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba($bone, 0.12);
+    color: $bone;
+    font-size: clamp(36px, 9vw, 56px);
+    font-weight: 800;
+    font-stretch: 75%;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+
+  &__foot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  &__call {
+    font-size: 20px;
+    font-weight: 600;
+    color: $blush;
+    text-decoration: none;
+  }
+
+  &__cta { background: $bone; color: $ink; border-color: $bone; }
+}

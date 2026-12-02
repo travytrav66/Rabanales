@@ -1,0 +1,721 @@
+@use 'tokens' as *;
+
+// ==========================================================================
+// Marquee
+// ==========================================================================
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.marquee {
+  border-block: 1px solid $line;
+  overflow: hidden;
+  padding-block: 20px;
+
+  &__track {
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 3vw, 48px);
+    width: max-content;
+    font-size: clamp(32px, 4.5vw, 64px);
+    font-weight: 800;
+    font-stretch: 70%;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    animation: marquee 40s linear infinite;
+  }
+
+  .o { color: transparent; -webkit-text-stroke: 1.2px $ink; }
+  i {
+    display: inline-flex;
+    font-style: normal;
+    font-size: .5em;
+
+    img { width: 1.4em; height: 1.4em; }
+  }
+
+  @include hover { .marquee__track { animation-play-state: paused; } }
+}
+
+// ==========================================================================
+// Services
+// ==========================================================================
+.services__grid {
+  display: grid;
+  gap: 16px;
+
+  @include mq($bp-md) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include mq($bp-xl) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  min-height: 280px;
+  padding: 32px;
+  background: $bone-2;
+  border: 1px solid rgba($ink, 0.06);
+  border-radius: 4px;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .6s $ease-out, box-shadow .6s $ease-out, color .5s;
+
+  @include mq($bp-xl) { min-height: 320px; }
+
+  // navy fill rises from the bottom on hover
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: $ink;
+    transform: translateY(101%);
+    transition: transform .7s $ease-out;
+  }
+
+
+  &__arr {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    transition: transform .6s $ease-out;
+  }
+
+  h3 {
+    margin-bottom: 12px;
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 800;
+    font-stretch: 75%;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  p { font-size: 16px; color: $ink-soft; transition: color .5s; }
+
+  @include hover {
+    color: $bone;
+    transform: translateY(-6px);
+    box-shadow: 0 40px 70px -40px rgba($ink, 0.55);
+    &::before { transform: none; }
+    .card__arr { transform: translate(4px, -4px) rotate(0deg); }
+    p { color: rgba($bone, 0.75); }
+  }
+}
+
+.card--photo {
+  padding: 0 0 32px;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-bottom: 28px;
+  }
+
+  h3, p { padding-inline: 32px; }
+
+  .card__arr {
+    top: 20px;
+    right: 20px;
+    padding: 10px;
+    border-radius: 50%;
+    background: $bone;
+    color: $ink;
+    box-sizing: content-box;
+  }
+}
+
+// ==========================================================================
+// Before / After
+// ==========================================================================
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid rgba($bone, 0.28);
+  background: transparent;
+  color: $bone;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .35s, color .35s, border-color .35s;
+
+  &[aria-selected='true'] { background: $bone; color: $ink; border-color: $bone; }
+  @include hover { border-color: $bone; }
+}
+
+.compare {
+  --pos: 50%;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+  background: $sand;
+
+  @include mq($bp-md) { aspect-ratio: 16 / 9; }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity .5s $ease-out;
+  }
+
+  &.is-swapping img { opacity: 0; }
+
+  &__before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+
+  &__tag {
+    position: absolute;
+    top: 16px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    pointer-events: none;
+
+    &--before { left: 16px; background: rgba($ink, 0.78); color: $bone; }
+    &--after  { right: 16px; background: $bone; color: $ink; }
+  }
+
+  &__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: $bone;
+    pointer-events: none;
+
+    span {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 60px;
+      height: 60px;
+      margin: -30px 0 0 -30px;
+      border-radius: 50%;
+      background: $red;
+      color: $bone;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      transition: transform .4s $ease-back;
+    }
+  }
+
+  &.is-dragging &__handle span { transform: scale(1.12); }
+
+  // native range stays on top for keyboard + screen readers
+  &__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+
+  &:has(.compare__range:focus-visible) &__handle span {
+    outline: 2px solid $bone;
+    outline-offset: 4px;
+  }
+
+  &__caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-top: 20px;
+    font-size: 15px;
+    color: rgba($bone, 0.72);
+  }
+}
+
+// ==========================================================================
+// Process
+// ==========================================================================
+.process {
+  display: grid;
+  gap: 48px;
+
+  @include mq($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: clamp(48px, 6vw, 96px);
+    align-items: start;
+  }
+
+  &__intro {
+    @include mq($bp-lg) { position: sticky; top: 140px; }
+    .h2 { margin-bottom: 24px; }
+    > p:last-child { max-width: 360px; color: $ink-soft; }
+  }
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 32px;
+  border-top: 1px solid $line;
+
+  @include mq($bp-md) { grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding-block: 40px; }
+
+  h3 {
+    margin-bottom: 8px;
+    font-size: 24px;
+    font-weight: 800;
+    font-stretch: 80%;
+    text-transform: uppercase;
+    @include mq($bp-md) { font-size: 28px; }
+  }
+
+  p { color: $ink-soft; max-width: 520px; }
+}
+
+.steps__n {
+  font-family: $font-serif;
+  font-style: italic;
+  font-size: clamp(44px, 5vw, 76px);
+  line-height: .9;
+  color: $red;
+}
+
+// ==========================================================================
+// About
+// ==========================================================================
+.about {
+  display: grid;
+  gap: 16px;
+
+  @include mq($bp-lg) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  &__img {
+    min-height: 420px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: $sand;
+    img { width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    padding: clamp(32px, 5vw, 72px);
+    background: $bone-2;
+    border-radius: 4px;
+  }
+
+  &__story {
+    font-size: clamp(24px, 2.4vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+}
+
+.checks {
+  display: grid;
+  gap: 16px 32px;
+  font-size: 16px;
+
+  @include mq($bp-sm) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  li {
+    display: flex;
+    gap: 12px;
+
+    &::before {
+      content: '';
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      background: $red;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+  }
+}
+
+// ==========================================================================
+// Review
+// ==========================================================================
+.review {
+  border-top: 1px solid $line;
+
+  &__slider + .link { display: inline-block; margin-top: 48px; }
+
+  &__inner { max-width: 1100px; margin-inline: auto; text-align: center; }
+
+  .stars {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 32px;
+    svg { width: 22px; height: 22px; fill: $red; }
+  }
+
+  blockquote {
+    font-family: $font-serif;
+    font-size: clamp(30px, 4vw, 56px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+
+  &__slider { position: relative; }
+
+  &__viewport { overflow: hidden; }
+
+  .js &__viewport { transition: height .6s $ease-out; }
+
+  &__list {
+    display: grid;
+    gap: 56px;
+
+    .js & {
+      display: flex;
+      align-items: flex-start;
+      gap: 0;
+      transition: transform .8s $ease-out;
+    }
+  }
+
+  &__item {
+    margin: 0;
+    text-align: center;
+
+    .js & {
+      flex: 0 0 100%;
+      padding-inline: clamp(8px, 4vw, 48px);
+      min-width: 0;
+    }
+  }
+
+  .review__item blockquote {
+    font-size: clamp(26px, 3.4vw, 44px);
+    line-height: 1.18;
+  }
+
+  &__controls {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+
+    .js & { display: flex; }
+  }
+
+  &__btn {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba($ink, .18);
+    background: transparent;
+    color: $ink;
+    cursor: pointer;
+    transition: color .4s, border-color .4s, background .4s;
+
+    @include hover { &:hover { background: $ink; border-color: $ink; color: $bone; } }
+  }
+
+  &__dots { display: flex; gap: 4px; }
+
+  &__dot {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      margin: -5px 0 0 -5px;
+      border-radius: 50%;
+      background: rgba($ink, .2);
+      transition: background .4s, transform .4s $ease-back;
+    }
+
+    &[aria-current="true"]::after { background: $red; transform: scale(1.25); }
+  }
+
+  &__cite { margin: 28px 0 0; font-size: 15px; color: $muted; strong { color: $ink; } }
+}
+
+// ==========================================================================
+// FAQ
+// ==========================================================================
+.faq {
+  display: grid;
+  gap: 40px;
+
+  @include mq($bp-lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: clamp(48px, 6vw, 96px);
+  }
+
+  details {
+    border-top: 1px solid $line;
+    &:last-child { border-bottom: 1px solid $line; }
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    min-height: 44px;
+    padding-block: 26px;
+    list-style: none;
+    cursor: pointer;
+    font-size: clamp(19px, 1.8vw, 24px);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    transition: color .3s;
+
+    &::-webkit-details-marker { display: none; }
+    @include hover { color: $red; }
+  }
+
+  details p { padding-bottom: 28px; max-width: 640px; color: $ink-soft; }
+  details[open] p { animation: intro-fade .6s $ease-out both; }
+
+  &__plus {
+    position: relative;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba($ink, 0.18);
+    transition: transform .5s $ease-out, background .3s, border-color .3s;
+
+    &::before, &::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 14px; height: 1.6px;
+      margin: -0.8px 0 0 -7px;
+      background: currentColor;
+    }
+    &::after { transform: rotate(90deg); }
+  }
+
+  details[open] .faq__plus { transform: rotate(45deg); background: $ink; border-color: $ink; color: $bone; }
+}
+
+// ==========================================================================
+// Quote form
+// ==========================================================================
+.quote {
+  padding-bottom: 0;
+
+  &__grid {
+    display: grid;
+    gap: 56px;
+
+    @include mq($bp-lg) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: clamp(56px, 7vw, 120px);
+    }
+  }
+
+  &__intro {
+    .h2 { margin-bottom: 28px; }
+    > p { max-width: 400px; margin-bottom: 40px; color: rgba($bone, 0.75); }
+  }
+
+  &__phone {
+    display: block;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 800;
+    font-stretch: 80%;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    transition: color .3s;
+    @include hover { color: $blush; }
+  }
+
+  &__email { display: inline-block; margin-top: 8px; color: rgba($bone, 0.75); text-decoration: none; }
+}
+
+.form {
+  display: grid;
+  gap: 8px 32px;
+
+  @include mq($bp-sm) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.field {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba($bone, 0.7);
+
+  &--full { grid-column: 1 / -1; }
+
+  input, select, textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 12px 0 14px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid $line-light;
+    border-radius: 0;
+    color: $bone;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    transition: border-color .3s;
+    appearance: none;
+
+    &::placeholder { color: rgba($bone, 0.45); }
+    &:focus { outline: none; border-bottom-color: $bone; }
+    &[aria-invalid='true'] { border-bottom-color: $blush; }
+  }
+
+  select {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F6F4EF' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right center no-repeat;
+    option { color: $ink; }
+  }
+
+  textarea { resize: vertical; min-height: 90px; }
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 8px;
+  padding: 0;
+  border: 0;
+
+  legend { margin-bottom: 14px; padding: 0; }
+
+  label { position: relative; cursor: pointer; }
+
+  input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid rgba($bone, 0.28);
+    color: $bone;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    transition: background .3s, color .3s, border-color .3s, transform .4s $ease-back;
+  }
+
+  input:checked + span { background: $bone; color: $ink; border-color: $bone; }
+  input:focus-visible + span { outline: 2px solid $blush; outline-offset: 3px; }
+  @include hover { span { border-color: $bone; } }
+  input:active + span { transform: scale(.96); }
+}
+
+.form__foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.form__note { font-size: 14px; color: rgba($bone, 0.6); }
+.form__note.is-success { color: $bone; font-weight: 600; }
+.form__note.is-error { color: $blush; }
+
+// ==========================================================================
+// Footer
+// ==========================================================================
+.footer {
+  display: grid;
+  gap: 40px;
+  margin-top: clamp(96px, 12vw, 160px);
+  padding-top: 48px;
+  border-top: 1px solid $line-light;
+  font-size: 15px;
+  color: rgba($bone, 0.7);
+
+  @include mq($bp-sm) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include mq($bp-lg) { grid-template-columns: 1.4fr 1fr 1.4fr 1fr; }
+
+  &__logo img { width: 150px; }
+
+  nav, > div { display: flex; flex-direction: column; gap: 10px; }
+
+  a {
+    color: $bone;
+    text-decoration: none;
+    transition: color .3s;
+    @include hover { color: $blush; }
+  }
+
+  &__copy { padding-block: 24px 32px; font-size: 13px; color: rgba($bone, 0.5); }
+
+  &__social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  &__social-link {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba($bone, 0.2);
+    border-radius: 50%;
+    color: $bone;
+    transition: color .3s, border-color .3s, background .3s;
+
+    svg { width: 18px; height: 18px; }
+
+  }
+
+  // Higher specificity than the general footer link hover, so the icon stays navy.
+  &__social .footer__social-link {
+    @include hover { color: $ink; background: $bone; border-color: $bone; }
+  }
+}

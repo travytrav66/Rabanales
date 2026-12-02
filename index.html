@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rabanales Construction Inc. | Remodeling &amp; Repairs</title>
+  <meta name="description" content="Rabanales Construction Inc. — licensed general contractor for kitchen and bathroom remodels, additions, flooring, decks and home repairs. Free on-site estimates.">
+  <meta name="theme-color" content="#F6F4EF">
+  <link rel="icon" href="img/saw-blade.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+  <script>document.documentElement.classList.replace('no-js','js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GeneralContractor",
+    "name": "Rabanales Construction Inc.",
+    "description": "Remodeling and repairs — kitchens, bathrooms, additions, flooring, decks and exterior.",
+    "telephone": "(805) 862-1821",
+    "areaServed": ["Atascadero", "San Luis Obispo", "Avila Beach", "Pismo Beach", "Nipomo", "Santa Maria", "Orcutt", "Lompoc", "Los Olivos", "Ballard", "Solvang"],
+    "address": { "@type": "PostalAddress", "streetAddress": "321 W North Ave Spc 25", "addressLocality": "Lompoc", "addressRegion": "CA", "postalCode": "93436" }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ========== LOADER ========== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__stage">
+      <div class="loader__window">
+        <div class="loader__blade">
+          <svg class="loader__spin" viewBox="0 0 200 200"><use href="#blade"/></svg>
+          <div class="loader__shade"><svg class="loader__spin" viewBox="0 0 200 200"><use href="#blade"/></svg></div>
+          <svg class="loader__shine" viewBox="0 0 200 200" fill="none" stroke-linecap="round">
+            <path d="M42.5 66.8 A66 66 0 0 1 157.5 66.8" stroke-width="3.2"/>
+            <path d="M63.6 97 A36.5 36.5 0 0 1 75 73" stroke-width="2.4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="loader__line"><span id="loaderBar"></span></div>
+      <img class="loader__word" src="img/logo-wordmark.png" alt="" width="905" height="330">
+    </div>
+    <div class="loader__meta">
+      <span>Remodeling — Repairs</span>
+      <span class="loader__count"><span id="loaderCount">0</span>%</span>
+    </div>
+  </div>
+
+  <!-- Shared saw-blade symbol -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="blade" viewBox="0 0 200 200">
+      <path fill="currentColor" fill-rule="evenodd" d="M100.00 20.00 L110.60 7.61 L112.28 2.77 L119.46 3.95 L116.72 18.70 L122.54 23.24 L136.20 14.34 L139.18 10.17 L145.73 13.33 L138.94 26.70 L143.25 32.70 L158.87 28.00 L162.90 24.85 L168.30 29.72 L158.02 40.64 L160.46 47.61 L176.77 47.51 L181.52 45.61 L185.33 51.81 L172.39 59.39 L172.77 66.77 L188.45 71.26 L193.54 70.78 L195.45 77.80 L180.90 81.43 L179.19 88.61 L192.96 97.34 L197.99 98.32 L197.84 105.59 L182.85 104.98 L179.19 111.39 L189.94 123.64 L194.49 125.99 L192.30 132.93 L178.09 128.12 L172.77 133.23 L179.64 148.02 L183.34 151.56 L179.28 157.60 L167.01 148.98 L160.46 152.39 L162.88 168.52 L165.44 172.95 L159.84 177.61 L150.50 165.87 L143.25 167.30 L141.03 183.46 L142.23 188.43 L135.56 191.32 L129.89 177.43 L122.54 176.76 L115.86 191.64 L115.61 196.75 L108.39 197.64 L106.87 182.72 L100.00 180.00 L89.40 192.39 L87.72 197.23 L80.54 196.05 L83.28 181.30 L77.46 176.76 L63.80 185.66 L60.82 189.83 L54.27 186.67 L61.06 173.30 L56.75 167.30 L41.13 172.00 L37.10 175.15 L31.70 170.28 L41.98 159.36 L39.54 152.39 L23.23 152.49 L18.48 154.39 L14.67 148.19 L27.61 140.61 L27.23 133.23 L11.55 128.74 L6.46 129.22 L4.55 122.20 L19.10 118.57 L20.81 111.39 L7.04 102.66 L2.01 101.68 L2.16 94.41 L17.15 95.02 L20.81 88.61 L10.06 76.36 L5.51 74.01 L7.70 67.07 L21.91 71.88 L27.23 66.77 L20.36 51.98 L16.66 48.44 L20.72 42.40 L32.99 51.02 L39.54 47.61 L37.12 31.48 L34.56 27.05 L40.16 22.39 L49.50 34.13 L56.75 32.70 L58.97 16.54 L57.77 11.57 L64.44 8.68 L70.11 22.57 L77.46 23.24 L84.14 8.36 L84.39 3.25 L91.61 2.36 L93.13 17.28 Z M100 69 a31 31 0 1 0 0.01 0 Z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="nav__logo" href="#top" aria-label="Rabanales Construction — home">
+        <img src="img/logo.png" alt="Rabanales Construction Inc. — Remodeling, Repairs" width="905" height="635">
+      </a>
+      <ul class="nav__links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Before &amp; After</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav__actions">
+        <a class="nav__phone" href="tel:+18058621821">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          (805) 862-1821
+        </a>
+        <a class="btn btn--ink btn--sm" href="#quote">Free quote <svg class="btn__arr" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <button class="nav__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile menu" inert>
+    <a class="mobile-menu__logo" href="#top" aria-label="Back to top" style="--i:0"><img src="img/logo-light.png" alt="Rabanales Construction Inc." width="905" height="635"></a>
+    <img class="mobile-menu__saw" src="img/saw-blade.svg" alt="" aria-hidden="true" width="600" height="600">
+    <div class="mobile-menu__links">
+      <a href="#services" style="--i:1">Services</a>
+      <a href="#work" style="--i:2">Before &amp; After</a>
+      <a href="#process" style="--i:3">Process</a>
+      <a href="#about" style="--i:4">About</a>
+      <a href="#faq" style="--i:5">FAQ</a>
+    </div>
+    <div class="mobile-menu__foot">
+      <a class="mobile-menu__call" href="tel:+18058621821" style="--i:6">Call (805) 862-1821</a>
+      <a class="btn btn--light btn--lg mobile-menu__cta" href="#quote" style="--i:7">Free quote</a>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ========== HERO ========== -->
+    <section class="hero container" id="top">
+      <h1 class="hero__title">
+        <span class="line"><span>Remodeling</span></span>
+        <span class="line"><span>&amp; repairs, done</span></span>
+        <span class="line"><span><em>right</em> the first time.</span></span>
+      </h1>
+
+      <div class="hero__grid">
+        <div class="hero__copy" data-intro>
+          <p class="lead">Kitchens, bathrooms, additions and the repairs that can’t wait — handled by one licensed, insured crew from first walkthrough to final clean-up.</p>
+          <div class="btn-row">
+            <a class="btn btn--ink" href="#quote">Get a free quote <svg class="btn__arr" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            <a class="btn btn--line" href="#work">See our work</a>
+          </div>
+          <dl class="stats">
+            <div><dt>Years building</dt><dd>20+</dd></div>
+            <div><dt>Licensed &amp; insured</dt><dd>#1084212</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__media">
+          <figure class="hero__img">
+            <img src="img/hero-bathroom.jpg" alt="Finished shower with blue subway tile, a water-lily tile mural, and a teak fold-down bench" width="812" height="1136" data-parallax>
+          </figure>
+          <a class="badge" href="#quote" aria-label="Request a free estimate">
+            <svg class="badge__ring" viewBox="0 0 132 132" aria-hidden="true">
+              <defs><path id="badgeCirc" d="M66 66m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
+              <text><textPath href="#badgeCirc" textLength="298" lengthAdjust="spacing">Free estimates • Remodeling • Repairs •</textPath></text>
+            </svg>
+            <svg class="badge__blade" viewBox="0 0 200 200" aria-hidden="true"><use href="#blade"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MARQUEE ========== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Kitchens</span><i class="saw" aria-hidden="true"><img src="img/saw-blade.svg" alt="" width="200" height="200"></i><span class="o">Bathrooms</span><i class="saw" aria-hidden="true"><img src="img/saw-blade.svg" alt="" width="200" height="200"></i><span>Additions</span><i class="saw" aria-hidden="true"><img src="img/saw-blade.svg" alt="" width="200" height="200"></i><span class="o">Flooring</span><i class="saw" aria-hidden="true"><img src="img/saw-blade.svg" alt="" width="200" height="200"></i><span>Decks</span><i class="saw" aria-hidden="true"><img src="img/saw-blade.svg" alt="" width="200" height="200"></i><span class="o">Repairs</span><i class="saw" aria-hidden="true"><img src="img/saw-blade.svg" alt="" width="200" height="200"></i>
+        <span>Kitchens</span><i class="saw" aria-hidden="true"><img src="img/saw-blade.svg" alt="" width="200" height="200"></i><span class="o">Bathrooms</span><i class="saw" aria-hidden="true"><img src="img/saw-blade.svg" alt="" width="200" height="200"></i><span>Additions</span><i class="saw" aria-hidden="true"><img src="img/saw-blade.svg" alt="" width="200" height="200"></i><span class="o">Flooring</span><i class="saw" aria-hidden="true"><img src="img/saw-blade.svg" alt="" width="200" height="200"></i><span>Decks</span><i class="saw" aria-hidden="true"><img src="img/saw-blade.svg" alt="" width="200" height="200"></i><span class="o">Repairs</span><i class="saw" aria-hidden="true"><img src="img/saw-blade.svg" alt="" width="200" height="200"></i>
+      </div>
+    </div>
+
+    <!-- ========== SERVICES ========== -->
+    <section class="services container section" id="services">
+      <div class="section-head" data-reveal>
+        <h2 class="h2">One crew. <em>Every</em> trade.</h2>
+        <p>From a leaking shower valve to a full gut renovation — we scope it, price it clearly, and see it through.</p>
+      </div>
+      <ul class="services__grid">
+        <li data-reveal><a class="card card--photo" href="#quote" data-quote-type="Kitchen"><img src="img/card-kitchens.jpg" alt="Gray shaker kitchen with white marble-look quartz counters and a peninsula" width="1000" height="750" loading="lazy"><svg class="card__arr" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg><h3>Kitchens</h3><p>Layouts, cabinetry, counters and lighting — designed around how you actually cook and live.</p></a></li>
+        <li data-reveal><a class="card card--photo" href="#quote" data-quote-type="Bathroom"><img src="img/card-bathrooms.jpg" alt="White subway-tile walk-in shower with a patterned niche, floating wood shelves and matte black fixtures" width="750" height="1000" loading="lazy"><svg class="card__arr" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg><h3>Bathrooms</h3><p>Walk-in showers, tile, vanities and accessible upgrades built to stay watertight for decades.</p></a></li>
+        <li data-reveal><a class="card card--photo" href="#quote" data-quote-type="Roofing"><img src="img/card-roofing.jpg" alt="Roof deck exposed during a tear-off, with old shingles pulled back and bare sheathing showing" width="1000" height="750" loading="lazy"><svg class="card__arr" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg><h3>Roofing</h3><p>Tear-offs, new decking, underlayment and flashing — the work you never see, done right.</p></a></li>
+        <li data-reveal><a class="card card--photo" href="#quote" data-quote-type="Flooring"><img src="img/card-flooring.jpg" alt="Newly installed warm wood-look vinyl plank flooring in an open living room beside a white brick fireplace" width="750" height="1000" loading="lazy"><svg class="card__arr" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg><h3>Flooring</h3><p>Hardwood, LVP and tile installed flat, tight and ready for real life.</p></a></li>
+        <li data-reveal><a class="card card--photo" href="#quote" data-quote-type="Deck / Exterior"><img src="img/card-decks.jpg" alt="Newly stained wood deck and stair railings overlooking a golf course" width="1000" height="750" loading="lazy"><svg class="card__arr" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg><h3>Decks &amp; exterior</h3><p>Decks, siding, fencing and paint that stand up to sun, salt and seasons.</p></a></li>
+        <li data-reveal><a class="card card--photo" href="#quote" data-quote-type="Repairs"><img src="img/card-repairs.jpg" alt="Ceiling opened up by water damage, exposing joists and torn drywall" width="1000" height="750" loading="lazy"><svg class="card__arr" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg><h3>Repairs</h3><p>Drywall, doors, water damage, dry rot — the fix-it list, finally handled.</p></a></li>
+      </ul>
+    </section>
+
+    <!-- ========== BEFORE / AFTER ========== -->
+    <section class="work section section--dark" id="work">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow eyebrow--light">Before &amp; after</p>
+            <h2 class="h2 h2--xl">Drag to see<br><em>the difference.</em></h2>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Projects">
+            <button class="tab" role="tab" type="button" aria-selected="true"
+              data-before="img/placeholder-before.svg" data-after="img/placeholder-after.svg"
+              data-label="Kitchen remodel" data-scope="Cabinets, counters, lighting, flooring" data-meta="[City] · [X] weeks">Kitchen remodel</button>
+            <button class="tab" role="tab" type="button" aria-selected="false"
+              data-before="img/placeholder-before.svg" data-after="img/placeholder-after.svg"
+              data-label="Bathroom remodel" data-scope="Tile, walk-in shower, vanity, fixtures" data-meta="[City] · [X] weeks">Bathroom remodel</button>
+            <button class="tab" role="tab" type="button" aria-selected="false"
+              data-before="img/placeholder-before.svg" data-after="img/placeholder-after.svg"
+              data-label="Exterior &amp; deck" data-scope="Deck rebuild, siding repair, paint" data-meta="[City] · [X] weeks">Exterior &amp; deck</button>
+          </div>
+        </div>
+
+        <div class="compare" id="compare" style="--pos:50%" data-reveal>
+          <img class="compare__after" id="compareAfter" src="img/placeholder-after.svg" alt="After: Kitchen remodel" width="1600" height="900">
+          <img class="compare__before" id="compareBefore" src="img/placeholder-before.svg" alt="Before: Kitchen remodel" width="1600" height="900">
+          <span class="compare__tag compare__tag--before">Before</span>
+          <span class="compare__tag compare__tag--after">After</span>
+          <div class="compare__handle" aria-hidden="true">
+            <span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+          </div>
+          <input class="compare__range" id="compareRange" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+        </div>
+        <div class="compare__caption">
+          <span id="compareCaption">Kitchen remodel · Cabinets, counters, lighting, flooring</span>
+          <span id="compareMeta">[City] · [X] weeks</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROCESS ========== -->
+    <section class="process container section" id="process">
+      <div class="process__intro" data-reveal>
+        <p class="eyebrow">How we work</p>
+        <h2 class="h2">No surprises.<br><em>Just progress.</em></h2>
+        <p>A clear, four-step process so you always know what’s happening, what it costs and when it’ll be done.</p>
+      </div>
+      <ol class="steps">
+        <li data-reveal><span class="steps__n">01</span><div><h3>Request a quote</h3><p>Send the form or call. We’ll ask a few questions and book a time that works for you.</p></div></li>
+        <li data-reveal><span class="steps__n">02</span><div><h3>On-site walkthrough</h3><p>We measure, listen and talk through options, materials and budget — free.</p></div></li>
+        <li data-reveal><span class="steps__n">03</span><div><h3>Clear written estimate</h3><p>An itemized proposal with scope, schedule and price. No vague line items.</p></div></li>
+        <li data-reveal><span class="steps__n">04</span><div><h3>Build &amp; final walkthrough</h3><p>A tidy site, regular updates, and a final walkthrough so every detail is right.</p></div></li>
+      </ol>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="about container section section--flush-top" id="about">
+      <figure class="about__img" data-reveal>
+        <img src="img/about-crew.jpg" alt="Rabanales crew on a roof replacement, with a company truck in the driveway" width="1000" height="750" loading="lazy">
+      </figure>
+      <div class="about__panel" data-reveal>
+        <div>
+          <p class="eyebrow">About Rabanales</p>
+          <p class="about__story">[Owner’s story — who founded the company, how long you’ve served the area, and why homeowners keep calling back.]</p>
+        </div>
+        <ul class="checks">
+          <li>Licensed, bonded &amp; insured</li>
+          <li>Written, itemized estimates</li>
+          <li>Clean, respectful job sites</li>
+          <li>Se habla español</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== REVIEW ========== -->
+    <section class="review container section" aria-label="Client review">
+      <div class="review__inner" data-reveal>
+        <div class="stars" role="img" aria-label="5 out of 5 stars">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+        </div>
+        <div class="review__slider" data-slider>
+        <div class="review__viewport">
+        <div class="review__list">
+          <figure class="review__item">
+            <blockquote>“We hired Sandro for a condo we have in Pismo Beach that was in desperate need for a updated kitchen and 2 upstairs bathroom remodels in a short window. Hands down, Sandro Rabanales has EXCEEDED my expectations. He is highly skilled, organized and has quality subcontractors. He is kind, patient, responsible, accountable and honest. We texted back and forth daily with pictures and questions. It was effortless and stress free.”</blockquote>
+            <figcaption class="review__cite"><strong>Stacy</strong> · Pismo Beach, CA</figcaption>
+          </figure>
+          <figure class="review__item">
+            <blockquote>“I am beyond happy with my experience with Rabanales Construction. I had a 40 year-old tub and vanity replaced. He also fixed some drywall due to an upstairs pipe leak. Sandro came when he said he would and was on time! The team was very professional and listened to my questions and concerns. The drywall repair looks better than what was there when we bought the place!! As for the bathroom, I am so happy that I can take a proper bath ;-). Even their clean-up was topnotch, with no wayward construction bits and no dust. Don't sleep on Rabanales Construction!!!”</blockquote>
+            <figcaption class="review__cite"><strong>Max A.</strong> · Las Vegas, NV</figcaption>
+          </figure>
+          <figure class="review__item">
+            <blockquote>“I highly recommend Rabanales General Contracting. They made sure that everything was to my liking and they even worked with my work schedule which helped me to reduce any impact to my job. Definitely hiring them again.”</blockquote>
+            <figcaption class="review__cite"><strong>Bryan Jeffrey</strong> · Orcutt, CA</figcaption>
+          </figure>
+        </div>
+        </div>
+        <div class="review__controls">
+          <button class="review__btn" type="button" data-prev aria-label="Previous review"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 6-6 6 6 6"/></svg></button>
+          <div class="review__dots">
+            <button class="review__dot" type="button" data-dot="0" aria-label="Review 1 of 3"></button>
+            <button class="review__dot" type="button" data-dot="1" aria-label="Review 2 of 3"></button>
+            <button class="review__dot" type="button" data-dot="2" aria-label="Review 3 of 3"></button>
+          </div>
+          <button class="review__btn" type="button" data-next aria-label="Next review"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        </div>
+        <a class="link" href="https://www.yelp.com/biz/rabanales-general-construction-lompoc" target="_blank" rel="noopener">Read more reviews on Yelp →</a>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="faq container section section--flush-top" id="faq">
+      <h2 class="h2" data-reveal>Good<br><em>questions.</em></h2>
+      <div class="faq__list">
+        <details data-reveal><summary>Are estimates really free?<span class="faq__plus" aria-hidden="true"></span></summary><p>Yes. We visit, measure and give you a written estimate at no cost and with no obligation.</p></details>
+        <details data-reveal><summary>Are you licensed and insured?<span class="faq__plus" aria-hidden="true"></span></summary><p>Yes — California license #1084212, with general liability and workers’ comp coverage. We’re happy to send proof.</p></details>
+        <details data-reveal><summary>Do you handle permits?<span class="faq__plus" aria-hidden="true"></span></summary><p>We pull and manage permits and schedule inspections whenever the work requires them.</p></details>
+        <details data-reveal><summary>How long does a typical remodel take?<span class="faq__plus" aria-hidden="true"></span></summary><p>[Typical ranges — e.g. bathroom X–Y weeks, kitchen X–Y weeks.] Your estimate includes a schedule for your specific project.</p></details>
+        <details data-reveal><summary>What areas do you serve?<span class="faq__plus" aria-hidden="true"></span></summary><p>[List the cities and counties you serve.]</p></details>
+      </div>
+    </section>
+
+    <!-- ========== QUOTE ========== -->
+    <section class="quote section section--dark" id="quote">
+      <div class="container quote__grid">
+        <div class="quote__intro" data-reveal>
+          <h2 class="h2 h2--xxl">Let’s build<br><em>something.</em></h2>
+          <p>Tell us about your project. We’ll call within one business day to schedule a free on-site estimate.</p>
+          <a class="quote__phone" href="tel:+18058621821">(805) 862-1821</a>
+        </div>
+
+        <form class="form" id="quoteForm" action="[FORM ENDPOINT]" method="post" data-reveal novalidate>
+          <label class="field">Name<input type="text" name="name" autocomplete="name" placeholder="Your full name" required></label>
+          <label class="field">Phone<input type="tel" name="phone" autocomplete="tel" placeholder="(000) 000-0000" required></label>
+          <label class="field">Email<input type="email" name="email" autocomplete="email" placeholder="you@email.com"></label>
+          <label class="field">Timeline
+            <select name="timeline">
+              <option>As soon as possible</option>
+              <option>1–3 months</option>
+              <option>3–6 months</option>
+              <option>Just planning</option>
+            </select>
+          </label>
+          <fieldset class="field field--full pills">
+            <legend>Project type</legend>
+            <label><input type="radio" name="type" value="Kitchen" checked><span>Kitchen</span></label>
+            <label><input type="radio" name="type" value="Bathroom"><span>Bathroom</span></label>
+            <label><input type="radio" name="type" value="Addition / ADU"><span>Addition / ADU</span></label>
+            <label><input type="radio" name="type" value="Flooring"><span>Flooring</span></label>
+            <label><input type="radio" name="type" value="Deck / Exterior"><span>Deck / Exterior</span></label>
+            <label><input type="radio" name="type" value="Repairs"><span>Repairs</span></label>
+          </fieldset>
+          <label class="field field--full">Tell us about it<textarea name="details" rows="3" placeholder="What are you hoping to change?"></textarea></label>
+          <div class="form__foot">
+            <span class="form__note" id="formNote" role="status">Free estimate · No obligation</span>
+            <button class="btn btn--light btn--lg" type="submit">Request my quote <svg class="btn__arr" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ========== FOOTER ========== -->
+      <footer class="footer container">
+        <a class="footer__logo" href="#top" aria-label="Back to top"><img src="img/logo-light.png" alt="Rabanales Construction Inc." width="905" height="635" loading="lazy"></a>
+        <nav aria-label="Footer"><a href="#services">Services</a><a href="#work">Before &amp; After</a><a href="#process">Process</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+        <div><span>Serving Atascadero to Solvang</span><span>CA License #1084212</span><div class="footer__social"><a class="footer__social-link" href="[INSTAGRAM]" aria-label="Instagram" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a class="footer__social-link" href="[FACEBOOK]" aria-label="Facebook" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a class="footer__social-link" href="[GOOGLE]" aria-label="Google" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg></a><a class="footer__social-link" href="https://www.yelp.com/biz/rabanales-general-construction-lompoc" aria-label="Yelp" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="m7.6885 15.1415-3.6715.8483c-.3769.0871-.755.183-1.1452.155-.2611-.0188-.5122-.0414-.7606-.213a1.179 1.179 0 0 1-.331-.3594c-.3486-.5519-.3656-1.3661-.3697-2.0004a6.2874 6.2874 0 0 1 .3314-2.0642 1.857 1.857 0 0 1 .1073-.2474 2.3426 2.3426 0 0 1 .1255-.2165 2.4572 2.4572 0 0 1 .1563-.1975 1.1736 1.1736 0 0 1 .399-.2831 1.082 1.082 0 0 1 .4592-.0837c.2355.0016.5139.052.91.1734.0555.0191.1237.0382.1856.0572.3277.1013.7048.2404 1.1499.3987.6863.2404 1.3663.487 2.0463.7397l1.2117.4423c.2217.0807.4363.18.6412.297.174.0984.3273.2298.4512.387a1.217 1.217 0 0 1 .192.4309 1.2205 1.2205 0 0 1-.872 1.4522c-.0468.0151-.0852.0239-.1085.0293l-1.105.2553-.0031-.001zM18.8208 7.565a1.8506 1.8506 0 0 0-.2042-.1754 2.4082 2.4082 0 0 0-.2077-.1394 2.3607 2.3607 0 0 0-.2269-.109 1.1705 1.1705 0 0 0-.482-.0796 1.0862 1.0862 0 0 0-.4498.1263c-.2107.1048-.4388.2732-.742.5551-.042.0417-.0947.0886-.142.133-.2502.2351-.5286.5252-.8599.863a114.6363 114.6363 0 0 0-1.5166 1.5629l-.8962.9293a4.1897 4.1897 0 0 0-.4466.5483 1.541 1.541 0 0 0-.2364.5459 1.2199 1.2199 0 0 0 .0107.4518l.0046.02a1.218 1.218 0 0 0 1.4184.923 1.162 1.162 0 0 0 .1105-.0213l4.7781-1.104c.3766-.087.7587-.1667 1.097-.3631.2269-.1316.4428-.262.5909-.5252a1.1793 1.1793 0 0 0 .1405-.4683c.0733-.6512-.2668-1.3908-.5403-1.963a6.2792 6.2792 0 0 0-1.2001-1.7103zM8.9703.0754a8.6724 8.6724 0 0 0-.83.1564c-.2754.066-.548.1383-.8146.2236-.868.2844-2.0884.8063-2.295 1.8065-.1165.5655.1595 1.1439.3737 1.66.2595.6254.614 1.1889.9373 1.7777.8543 1.5545 1.7245 3.0993 2.5922 4.6457.259.4617.5416 1.0464 1.043 1.2856a1.058 1.058 0 0 0 .1013.0383c.2248.0851.4699.1016.7041.0471a4.3015 4.3015 0 0 0 .0418-.0097 1.2136 1.2136 0 0 0 .5658-.3397 1.1033 1.1033 0 0 0 .079-.0822c.3463-.435.3454-1.0833.3764-1.6134.1042-1.771.2139-3.5423.3009-5.3142.0332-.6712.1055-1.3333.0655-2.0096-.0328-.5579-.0368-1.1984-.3891-1.6563-.6218-.8073-1.9476-.741-2.8523-.6158zm2.084 15.9505a1.1053 1.1053 0 0 0-1.2306-.4145 1.1398 1.1398 0 0 0-.1526.0633 1.4806 1.4806 0 0 0-.2171.1354c-.1992.1475-.3668.3392-.5196.5315-.0386.049-.074.1143-.12.1562l-.7686 1.0573a113.9168 113.9168 0 0 0-1.2913 1.789c-.278.3895-.5184.7184-.7083 1.0094-.036.0547-.0734.116-.1075.1647-.2277.3522-.3566.6092-.4228.8381a1.0945 1.0945 0 0 0-.046.4721c.0211.1655.0768.3246.1635.467.046.0715.0957.1406.1487.207a2.334 2.334 0 0 0 .1754.1825 1.843 1.843 0 0 0 .2108.1732c.5304.369 1.1112.6342 1.722.8391a6.0958 6.0958 0 0 0 1.5716.3004c.091.0046.1821.0025.2728-.006a2.3878 2.3878 0 0 0 .2506-.0351 2.3862 2.3862 0 0 0 .2447-.071 1.1927 1.1927 0 0 0 .4175-.2658c.1127-.113.1994-.249.2541-.3989.0889-.2214.1473-.5026.1857-.92.0034-.0593.0118-.1305.0177-.1958.0304-.3463.0443-.7531.0666-1.2315.0375-.7357.067-1.4681.0903-2.2026 0 0 .0495-1.3053.0494-1.306.0113-.3008.002-.6342-.0814-.9336a1.396 1.396 0 0 0-.1756-.4054zm8.6754 2.0439c-.1605-.176-.3878-.3514-.7462-.5682-.0518-.0288-.1124-.0674-.1684-.1009-.2985-.1795-.658-.3684-1.078-.5965a120.7615 120.7615 0 0 0-1.9427-1.042l-1.1515-.6107c-.0597-.0175-.1203-.0607-.1766-.0878-.2212-.1058-.4558-.2045-.6992-.2498a1.4915 1.4915 0 0 0-.2545-.0265 1.1527 1.1527 0 0 0-.1648.01 1.1077 1.1077 0 0 0-.9227.9133 1.4186 1.4186 0 0 0 .0159.439c.0563.3065.1932.6096.3346.875l.615 1.1526c.3422.65.6884 1.2963 1.0435 1.9406.229.4202.4196.7799.5982 1.078.0338.056.0721.1163.1011.1682.2173.3584.392.584.569.7458.1146.1107.252.195.4026.247.1583.0525.326.071.4919.0546a2.368 2.368 0 0 0 .251-.0435c.0817-.022.1622-.048.241-.0784a1.863 1.863 0 0 0 .2475-.1143 6.1018 6.1018 0 0 0 1.2818-.9597c.4596-.4522.8659-.9454 1.182-1.51.044-.08.0819-.163.1138-.2483a2.49 2.49 0 0 0 .0773-.2411c.0186-.083.033-.1669.0429-.2513a1.188 1.188 0 0 0-.0565-.491 1.0933 1.0933 0 0 0-.248-.4041zm2.86 3.742a.8523.8523 0 0 1-.111.4236c-.074.132-.178.2377-.3115.3172a.8428.8428 0 0 1-.4385.119.847.847 0 0 1-.4373-.1179.8526.8526 0 0 1-.3125-.3171.8548.8548 0 0 1-.111-.4248c0-.1526.038-.2958.1143-.4294a.8405.8405 0 0 1 .315-.3159.849.849 0 0 1 .4315-.1156.8514.8514 0 0 1 .4294.1144.84.84 0 0 1 .316.3148.8494.8494 0 0 1 .1156.4317zm-.1202 0c0-.1328-.0332-.256-.0996-.3698s-.1564-.2038-.2702-.2702a.7125.7125 0 0 0-.371-.1007.7204.7204 0 0 0-.3698.0996.7487.7487 0 0 0-.2713.2702.7181.7181 0 0 0-.0996.3709c0 .132.0332.2557.0996.371a.7355.7355 0 0 0 .2713.2713.7354.7354 0 0 0 .3698.0985.7205.7205 0 0 0 .3698-.0996.7423.7423 0 0 0 .2702-.2691.7186.7186 0 0 0 .1008-.3721zm-.577.0584.2724.4522h-.1922l-.237-.4052h-.1546v.4052h-.1695v-1.02h.2988c.1268 0 .2195.0247.2783.0744.0595.0496.0892.1252.0892.2267a.2785.2785 0 0 1-.0492.1625c-.032.0466-.0775.0813-.1362.1042zm-.0412-.1408a.1532.1532 0 0 0 .056-.1214c0-.0573-.0164-.0981-.0491-.1225-.0329-.0251-.0847-.0377-.1557-.0377h-.1214v.3285h.1237c.061 0 .1098-.0157.1465-.047z"/></svg></a></div></div>
+      </footer>
+      <p class="footer__copy container">© <span id="year">2026</span> Rabanales Construction Inc. All rights reserved.</p>
+    </section>
+
+  </main>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
