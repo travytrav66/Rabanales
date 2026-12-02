@@ -118,30 +118,4 @@
     margin-top: 6%;
     animation: word-rise 1.1s $ease-out .35s both;
   }
-
-  &__meta {
-    position: absolute;
-    left: $gutter;
-    right: $gutter;
-    bottom: clamp(24px, 5vh, 48px);
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: $muted;
-    animation: fade-in .8s .6s both;
-  }
-
-  &__count {
-    font-size: clamp(40px, 8vw, 88px);
-    line-height: .8;
-    font-weight: 800;
-    font-stretch: 68%;
-    letter-spacing: -0.03em;
-    color: $ink;
-    font-variant-numeric: tabular-nums;
-  }
 }

@@ -9,7 +9,6 @@
 
 .hero {
   padding-top: clamp(40px, 8vw, 120px);
-  padding-bottom: clamp(56px, 7vw, 100px);
 
   &__title {
     font-size: clamp(2.9rem, 10.5vw, 10.5rem);
@@ -51,6 +50,8 @@
   }
 
   &__copy .lead { max-width: 460px; margin-bottom: 32px; }
+
+  &__copy .h2 { margin-bottom: 24px; }
 
   &__media { position: relative; order: -1; @include mq($bp-lg) { order: 0; } }
 

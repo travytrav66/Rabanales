@@ -41,10 +41,6 @@
       <div class="loader__line"><span id="loaderBar"></span></div>
       <img class="loader__word" src="img/logo-wordmark.png" alt="" width="905" height="330">
     </div>
-    <div class="loader__meta">
-      <span>Remodeling — Repairs</span>
-      <span class="loader__count"><span id="loaderCount">0</span>%</span>
-    </div>
   </div>
 
   <!-- Shared saw-blade symbol -->
@@ -109,6 +105,7 @@
 
       <div class="hero__grid">
         <div class="hero__copy" data-intro>
+          <h2 class="h2">Honest work. <em>Clean finishes.</em></h2>
           <p class="lead">Kitchens, bathrooms, additions and the repairs that can’t wait — handled by one licensed, insured crew from first walkthrough to final clean-up.</p>
           <div class="btn-row">
             <a class="btn btn--ink" href="#quote">Get a free quote <svg class="btn__arr" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
@@ -196,12 +193,18 @@
         <h2 class="h2">No surprises.<br><em>Just progress.</em></h2>
         <p>A clear, four-step process so you always know what’s happening, what it costs and when it’ll be done.</p>
       </div>
-      <ol class="steps">
-        <li data-reveal><span class="steps__n">01</span><div><h3>Request a quote</h3><p>Send the form or call. We’ll ask a few questions and book a time that works for you.</p></div></li>
-        <li data-reveal><span class="steps__n">02</span><div><h3>On-site walkthrough</h3><p>We measure, listen and talk through options, materials and budget — free.</p></div></li>
-        <li data-reveal><span class="steps__n">03</span><div><h3>Clear written estimate</h3><p>An itemized proposal with scope, schedule and price. No vague line items.</p></div></li>
-        <li data-reveal><span class="steps__n">04</span><div><h3>Build &amp; final walkthrough</h3><p>A tidy site, regular updates, and a final walkthrough so every detail is right.</p></div></li>
-      </ol>
+      <div class="steps" id="steps">
+        <div class="steps__path" aria-hidden="true">
+          <span class="steps__fill"></span>
+          <svg class="steps__blade" viewBox="0 0 200 200"><use href="#blade"/></svg>
+        </div>
+        <ol class="steps__list">
+          <li data-reveal><span class="steps__node" aria-hidden="true"></span><div><h3>Request a quote</h3><p>Send the form or call. We’ll ask a few questions and book a time that works for you.</p></div></li>
+          <li data-reveal><span class="steps__node" aria-hidden="true"></span><div><h3>On-site walkthrough</h3><p>We measure, listen and talk through options, materials and budget — free.</p></div></li>
+          <li data-reveal><span class="steps__node" aria-hidden="true"></span><div><h3>Clear written estimate</h3><p>An itemized proposal with scope, schedule and price. No vague line items.</p></div></li>
+          <li data-reveal><span class="steps__node" aria-hidden="true"></span><div><h3>Build &amp; final walkthrough</h3><p>A tidy site, regular updates, and a final walkthrough so every detail is right.</p></div></li>
+        </ol>
+      </div>
     </section>
 
     <!-- ========== ABOUT ========== -->

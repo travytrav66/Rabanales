@@ -235,14 +235,29 @@
   }
 }
 
-.steps li {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  gap: 16px;
-  padding-block: 32px;
-  border-top: 1px solid $line;
+// Steps — a scroll-driven pathway: the line fills, a saw blade rides the tip
+// and each node lights up as the blade reaches it. Without JS it shows complete.
+.steps {
+  --rail: 44px;      // width of the pathway column
+  --pad: 32px;       // vertical padding of each step
+  --node: 20px;
+  --node-y: 8px;     // nudges the node onto the h3's first line
+  position: relative;
 
-  @include mq($bp-md) { grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding-block: 40px; }
+  @include mq($bp-md) { --rail: 120px; --pad: 40px; --node: 22px; --node-y: 11px; }
+
+  &__list > li {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: 16px;
+
+    @include mq($bp-md) { gap: 24px; }
+
+    > div {
+      padding-block: var(--pad);
+      border-top: 1px solid $line;
+    }
+  }
 
   h3 {
     margin-bottom: 8px;
@@ -254,14 +269,78 @@
   }
 
   p { color: $ink-soft; max-width: 520px; }
+
+  // The track — JS sets --path-top / --path-h to run node centre to node centre
+  &__path {
+    position: absolute;
+    left: calc(var(--rail) / 2 - 1px);
+    top: var(--path-top, calc(var(--pad) + var(--node-y) + var(--node) / 2));
+    height: var(--path-h, calc(100% - 2 * var(--pad)));
+    width: 2px;
+    background: $line;
+    pointer-events: none;
+  }
+
+  &__fill {
+    position: absolute;
+    inset: 0;
+    background: $red;
+    transform-origin: top;
+    transform: scaleY(1);
+  }
+
+  &__blade {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    z-index: 2;
+    width: 30px;
+    max-width: none;   // global svg max-width would squash it to the 2px track
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    color: $red;
+    display: none;
+    @include mq($bp-md) { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
+  }
+
+  &__node {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    width: var(--node);
+    height: var(--node);
+    margin-top: calc(var(--pad) + var(--node-y));
+    border-radius: 50%;
+    border: 2px solid $red;
+    background: $bone;
+    transition: border-color .4s, transform .6s $ease-back;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: $red;
+      transform: scale(1);
+      transition: transform .5s $ease-back;
+    }
+  }
 }
 
-.steps__n {
-  font-family: $font-serif;
-  font-style: italic;
-  font-size: clamp(44px, 5vw, 76px);
-  line-height: .9;
-  color: $red;
+// Scroll-driven state (JS on)
+.js .steps {
+  .steps__fill { transform: scaleY(var(--path, 0)); }
+  .steps__blade {
+    display: block;
+    transform: translateY(var(--blade-y, 0px)) rotate(var(--blade-r, 0deg));
+    transition: opacity .4s;
+  }
+  &.is-complete .steps__blade { opacity: 0; }
+
+  .steps__node { border-color: rgba($ink, .2); }
+  .steps__node::after { transform: scale(0); }
+  .is-active .steps__node { border-color: $red; transform: scale(1.15); }
+  .is-active .steps__node::after { transform: scale(1); }
 }
 
 // ==========================================================================

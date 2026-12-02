@@ -17,7 +17,6 @@
      ------------------------------------------------------------------------ */
   const loader = $('#loader');
   const bar = $('#loaderBar');
-  const count = $('#loaderCount');
 
   const startSite = () => body.classList.add('is-ready');
 
@@ -51,7 +50,6 @@
       if (loaded && timeCap >= 1 && shown > 0.995) shown = 1;
 
       bar.style.setProperty('--progress', shown.toFixed(3));
-      count.textContent = Math.round(shown * 100);
       if (shown > 0.85) loader.classList.add('is-fast');
 
       if (shown < 1) return requestAnimationFrame(frame);
@@ -143,6 +141,48 @@
     reveals.forEach(el => io.observe(el));
   } else {
     reveals.forEach(el => el.classList.add('is-in'));
+  }
+
+  /* ------------------------------------------------------------------------
+     Process pathway — line fills with scroll, blade rides the tip,
+     each step lights up as the blade reaches its node
+     ------------------------------------------------------------------------ */
+  const steps = $('#steps');
+  if (steps) {
+    const items = $$('.steps__list > li', steps);
+    const nodes = items.map(li => $('.steps__node', li));
+    let startY = 0, endY = 0, nodeYs = [], ticking = false;
+
+    const measure = () => {
+      // Walk offsetTop up to .steps — ignores the reveal transforms, so it's exact mid-animation
+      const yIn = (el) => { let y = 0; for (let e = el; e && e !== steps; e = e.offsetParent) y += e.offsetTop; return y; };
+      nodeYs = nodes.map(n => yIn(n) + n.offsetHeight / 2);
+      startY = nodeYs[0];
+      endY = nodeYs[nodeYs.length - 1];
+      steps.style.setProperty('--path-top', `${startY}px`);
+      steps.style.setProperty('--path-h', `${endY - startY}px`);
+    };
+
+    const update = () => {
+      ticking = false;
+      const anchor = window.innerHeight * 0.55 - steps.getBoundingClientRect().top;
+      const len = endY - startY || 1;
+      const p = Math.min(1, Math.max(0, (anchor - startY) / len));
+      steps.style.setProperty('--path', p.toFixed(4));
+      steps.style.setProperty('--blade-y', `${(p * len).toFixed(1)}px`);
+      steps.style.setProperty('--blade-r', `${(p * 900).toFixed(1)}deg`);
+      steps.classList.toggle('is-complete', p >= 1);
+      items.forEach((li, i) => li.classList.toggle('is-active', anchor >= nodeYs[i] - 1));
+    };
+
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    const refresh = () => { measure(); update(); };
+
+    refresh();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', refresh);
+    window.addEventListener('load', refresh, { once: true });
+    if (document.fonts) document.fonts.ready.then(refresh);
   }
 
   /* ------------------------------------------------------------------------
