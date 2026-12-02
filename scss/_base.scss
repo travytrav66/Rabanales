@@ -59,8 +59,12 @@ button { font: inherit; color: inherit; }
   padding-inline: $gutter;
 }
 
-.section { padding-block: $section-y; }
-.section--flush-top { padding-top: 0; }
+.section {
+  padding-block: $section-y;
+  // Anchor jumps: cancel most of the top padding so the heading lands just under the header
+  scroll-margin-top: calc(#{$section-y} * -1 + 32px);
+}
+.section--flush-top { padding-top: 0; scroll-margin-top: 24px; }
 .section--dark { background: $ink; color: $bone; }
 
 // ---- Type ----
@@ -74,15 +78,6 @@ button { font: inherit; color: inherit; }
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: $red;
-
-  &--light { color: $blush; }
-
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: $red;
-  }
 }
 
 .h2 {
