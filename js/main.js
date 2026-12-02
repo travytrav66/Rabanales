@@ -90,10 +90,16 @@
         heroImg.style.setProperty('--parallax', `${Math.round(r.top * -0.08)}px`);
       }
     }
+
+    // Hero saw blade spins with scroll
+    if (!reduceMotion && badge) {
+      badge.style.setProperty('--badge-r', `${(y * 0.6).toFixed(1)}deg`);
+    }
     ticking = false;
   };
 
   const heroImg = $('[data-parallax]');
+  const badge = $('.badge');
   window.addEventListener('scroll', () => {
     if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
   }, { passive: true });
